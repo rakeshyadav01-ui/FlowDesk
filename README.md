@@ -2,7 +2,7 @@
 
 **FlowDesk** is a full-stack, role-based organization and workforce management platform designed to help organizations manage employees, managers, departments, tasks, leave requests, and internal communication through a centralized system.
 
-The application follows a role-based access control (RBAC) architecture with organization-level authorization to ensure that users can access only the resources they are permitted to manage.
+The application follows a Role-Based Access Control (RBAC) architecture with organization-level authorization to ensure users can access only the resources they are permitted to manage.
 
 ## Project Overview
 
@@ -13,7 +13,7 @@ It consists of two main applications:
 - **Frontend:** A responsive web application built with React and TypeScript.
 - **Backend:** A RESTful API built with Node.js and Express.js, using MongoDB and Redis.
 
-The system supports multiple organizations, with separate access and responsibilities for each user role.
+The system supports multiple organizations, with separate access permissions and responsibilities for each user role.
 
 ## User Roles & Responsibilities
 
@@ -28,18 +28,43 @@ FlowDesk supports four primary user roles:
 
 ## Key Features
 
-- Role-based authentication and authorization.
-- Organization creation and management.
-- Organization Admin assignment.
-- Employee and Manager management.
+### Authentication & Security
+- User registration and login.
+- Email-based OTP verification.
+- OTP generation and verification.
+- OTP rate limiting.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Organization-level authorization.
+- Protected routes and API endpoints.
+
+### Organization Management
+- Create and manage organizations.
+- Assign Organization Admins.
+- Manage organization-level activities.
+- Support multiple organizations with separated data access.
+
+### Workforce Management
+- Employee management.
+- Manager management.
 - Department management.
-- Task creation, assignment, and progress tracking.
-- Leave management.
-- User profile and account settings.
-- Password management and authentication workflows.
+- Role-based user access.
+
+### Task Management
+- Task creation and assignment.
+- Task status updates.
+- Team progress monitoring.
+- Task tracking and management.
+
+### Profile & Media Management
+- User profile management.
+- Profile picture upload and management.
+- Cloudinary integration for cloud-based image storage.
+
+### Internal Communication
 - Internal messaging between eligible users.
-- Organization-level data access control.
-- Redis integration for supporting backend operations.
+- Role-based communication access.
 
 ## Technology Stack
 
@@ -72,6 +97,15 @@ FlowDesk supports four primary user roles:
 - Thunder Client
 - MongoDB Compass
 
+## Third-Party Integrations
+
+| Technology | Purpose |
+|---|---|
+| Cloudinary | Cloud storage and management of user profile pictures. |
+| Nodemailer | Sending OTP verification emails and other authentication-related emails. |
+| Redis | Supporting OTP rate limiting and other backend operations. |
+| MongoDB Atlas | Cloud-hosted database for application data. |
+
 ## System Architecture
 
 FlowDesk follows a client-server architecture.
@@ -84,20 +118,20 @@ FlowDesk follows a client-server architecture.
          Frontend                 Backend
        React + TypeScript       Node.js + Express
              |                       |
-             |                 RESTful APIs
+             |                  RESTful APIs
              |                       |
              +-----------> Authentication
                                      |
                           Role-Based Authorization
                                      |
                          +-----------+-----------+
-                         |                       |
-                      MongoDB                   Redis
-                    Main Database          Caching / Backend
-                                            Operations
+                         |           |           |
+                      MongoDB      Redis     Cloudinary
+                      Database     Backend     Image
+                                 Operations   Storage
 ```
 
-The frontend communicates with the backend through REST APIs. The backend handles authentication, authorization, business logic, and database operations.
+The frontend communicates with the backend through REST APIs. The backend handles authentication, authorization, business logic, database operations, and third-party service integrations.
 
 ## Project Structure
 
@@ -158,11 +192,18 @@ cd Backend
 npm install
 ```
 
-Create a `.env` file inside the `Backend` folder and configure the required environment variables.
+Create a `.env` file inside the `Backend` folder and configure the required environment variables for:
 
-Use the backend README for the required variable names and setup instructions.
+- MongoDB connection.
+- JWT authentication.
+- Redis connection.
+- Email configuration.
+- Cloudinary configuration.
+- Other required application settings.
 
-Start the backend using the script defined in `Backend/package.json`.
+Refer to `Backend/README.MD` for detailed configuration instructions.
+
+Start the backend using the appropriate script defined in `Backend/package.json`.
 
 ### 3. Frontend Setup
 
@@ -175,37 +216,38 @@ npm install
 
 Create a `.env` file inside the `Frontend` folder if required and configure the backend API URL.
 
-Start the frontend using:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Refer to the Frontend README for additional setup instructions.
+Refer to `Frontend/README.md` for additional setup instructions.
 
 ## Documentation
 
-Detailed documentation is available in the respective project folders:
+Detailed technical documentation is available in the respective project folders:
 
 - **Backend Documentation:** `Backend/README.MD`
 - **Frontend Documentation:** `Frontend/README.md`
 
 ## Security
 
-FlowDesk uses authentication and role-based authorization to protect application resources.
+FlowDesk incorporates several security practices:
 
 - JWT-based authentication.
 - Password hashing.
+- OTP verification and rate limiting.
 - Role-based access control.
 - Organization-level authorization.
+- Backend-controlled access to protected operations.
 - Environment variables for sensitive configuration.
-- Backend-controlled authorization for protected operations.
 
 ## Project Status
 
 **Status:** Under Active Development
 
-FlowDesk is being developed as a full-stack workforce and organization management platform. Features and improvements are being implemented and tested as development progresses.
+FlowDesk is being developed as a full-stack workforce and organization management platform. Features are implemented and tested progressively throughout development.
 
 ## Author
 
