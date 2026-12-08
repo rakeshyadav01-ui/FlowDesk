@@ -324,16 +324,9 @@ const markMessageRead = async (req, res) => {
 };
 
 
+
 const getConversations = async (req, res) => {
     try {
-        const currentUserId = new mongoose.Types.ObjectId(
-            req.result._id.toString()
-        );
-
-        const organizationId = new mongoose.Types.ObjectId(
-            req.result.organization.toString()
-        );
-
         const page = Math.max(1, parseInt(req.query.page, 10) || 1);
         const limit = Math.min(
             100,
@@ -341,6 +334,30 @@ const getConversations = async (req, res) => {
         );
 
         const skip = (page - 1) * limit;
+
+        // Check whether the user belongs to an organization
+        if (!req.result.organization) {
+            return res.status(200).json({
+                message: 'Conversations fetched successfully',
+                data: {
+                    conversations: [],
+                    pagination: {
+                        totalConversations: 0,
+                        currentPage: page,
+                        totalPages: 0,
+                        limit
+                    }
+                }
+            });
+        }
+
+        const currentUserId = new mongoose.Types.ObjectId(
+            req.result._id.toString()
+        );
+
+        const organizationId = new mongoose.Types.ObjectId(
+            req.result.organization.toString()
+        );
 
         // Find messages involving the logged-in user
         const basePipeline = [
@@ -482,6 +499,7 @@ const getConversations = async (req, res) => {
         });
     }
 };
+
 
 
 const deleteMessage = async (req, res) => {
