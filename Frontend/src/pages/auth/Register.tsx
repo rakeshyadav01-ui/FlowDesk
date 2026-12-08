@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Eye, EyeOff, CheckCircle2, Circle } from 'lucide-react';
+import { Eye, EyeOff, Circle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
